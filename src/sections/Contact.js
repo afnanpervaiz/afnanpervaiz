@@ -105,8 +105,8 @@ const Contact = () => {
             color: "#374151",
           }}
         >
-          <p>Email: yourname@example.com</p>
-          <p>Phone: +92 300 1234567</p>
+          <p>Email: afnanpervaiz987@gmail.com</p>
+          <p>Phone: +92 3052512515</p>
           <p>Location: Okara, Pakistan</p>
         </div>
       </div>

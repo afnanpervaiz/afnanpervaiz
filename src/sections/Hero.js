@@ -26,7 +26,7 @@ const Hero = () => {
         />
 
         <p style={{ marginTop: "30px", color: "white" }}>
-          Passionate about building modern web apps with clean UI & powerful backend.
+          Passionate about building modern web apps with clean UI & powerful frontend.
         </p>
       </div>
     </section>

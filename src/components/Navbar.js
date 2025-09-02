@@ -57,10 +57,32 @@ const Navbar = () => {
     fontSize: "18px",
   };
 
-  const linkStyle = {
+  const linkStyle = (id) => ({
     color: "white",
     textDecoration: "none",
+    padding: "8px 15px",
+    borderTop: id === "home" ? "2px solid crimson" : "2px solid transparent",
+    borderBottom: id === "home" ? "2px solid crimson" : "2px solid transparent",
+    background: id === "home" ? "crimson" : "transparent",
+    borderRadius: "5px",
+    transition: "0.3s",
+  });
+
+  const linkHoverStyle = {
+    background: "crimson",
+    borderTop: "2px solid crimson",
+    borderBottom: "2px solid crimson",
+    borderRadius: "5px",
   };
+
+  const menuItems = [
+    { id: "home", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "skills", label: "Skills" },
+    { id: "projects", label: "Projects" },
+    { id: "experience", label: "Experience" },
+    { id: "contact", label: "Contact" },
+  ];
 
   return (
     <nav style={navbarStyle}>
@@ -68,19 +90,33 @@ const Navbar = () => {
         {/* Logo */}
         <h1 style={logoStyle}>MyPortfolio</h1>
 
-        {/* Desktop Menu (only if screen > 760px) */}
+        {/* Desktop Menu */}
         {!isMobile && (
           <ul style={desktopMenuStyle}>
-            <li><a href="#home" style={linkStyle}>Home</a></li>
-            <li><a href="#about" style={linkStyle}>About</a></li>
-            <li><a href="#skills" style={linkStyle}>Skills</a></li>
-            <li><a href="#projects" style={linkStyle}>Projects</a></li>
-            <li><a href="#experience" style={linkStyle}>Experience</a></li>
-            <li><a href="#contact" style={linkStyle}>Contact</a></li>
+            {menuItems.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  style={linkStyle(item.id)}
+                  onMouseEnter={(e) => {
+                    if (item.id !== "home") {
+                      Object.assign(e.target.style, linkHoverStyle);
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (item.id !== "home") {
+                      Object.assign(e.target.style, linkStyle(item.id));
+                    }
+                  }}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
           </ul>
         )}
 
-        {/* Mobile Hamburger Icon (only if screen <= 760px) */}
+        {/* Mobile Hamburger */}
         {isMobile && (
           <span style={hamburgerStyle} onClick={() => setIsOpen(!isOpen)}>
             {isOpen ? "✖" : "☰"}
@@ -91,12 +127,27 @@ const Navbar = () => {
       {/* Mobile Menu */}
       {isMobile && isOpen && (
         <ul style={menuStyle}>
-          <li><a href="#home" style={linkStyle} onClick={() => setIsOpen(false)}>Home</a></li>
-          <li><a href="#about" style={linkStyle} onClick={() => setIsOpen(false)}>About</a></li>
-          <li><a href="#skills" style={linkStyle} onClick={() => setIsOpen(false)}>Skills</a></li>
-          <li><a href="#projects" style={linkStyle} onClick={() => setIsOpen(false)}>Projects</a></li>
-          <li><a href="#experience" style={linkStyle} onClick={() => setIsOpen(false)}>Experience</a></li>
-          <li><a href="#contact" style={linkStyle} onClick={() => setIsOpen(false)}>Contact</a></li>
+          {menuItems.map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                style={linkStyle(item.id)}
+                onMouseEnter={(e) => {
+                  if (item.id !== "home") {
+                    Object.assign(e.target.style, linkHoverStyle);
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (item.id !== "home") {
+                    Object.assign(e.target.style, linkStyle(item.id));
+                  }
+                }}
+                onClick={() => setIsOpen(false)}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
         </ul>
       )}
     </nav>

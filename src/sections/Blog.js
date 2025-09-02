@@ -17,9 +17,9 @@ const Experience = () => {
     },
     {
       year: "2023 - 2024",
-      title: "Frontend Developer - PixelSofy (Okara)",
+      title: "Frontend Developer - PixemSoft (Okara)",
       description:
-        "Worked for 1 year at PixelSofy Okara as a frontend developer. Built dynamic websites, optimized UI/UX, and integrated modern technologies.",
+        "Worked for 1 year at PixemSoft Okara as a frontend developer. Built dynamic websites, optimized UI/UX, and integrated modern technologies.",
     },
     {
       year: "2023",
@@ -41,11 +41,17 @@ const Experience = () => {
       style={{
         paddingTop: "4rem",
         paddingBottom: "4rem",
-        backgroundColor: "#111827", // bg-gray-900
+        backgroundColor: "#111827", // dark background
         color: "white",
       }}
     >
-      <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "0 1.5rem" }}>
+      <div
+        style={{
+          maxWidth: "1000px",
+          margin: "0 auto",
+          padding: "0 1.5rem",
+        }}
+      >
         <h2
           style={{
             fontSize: "2.25rem",
@@ -59,7 +65,8 @@ const Experience = () => {
         <div
           style={{
             position: "relative",
-            borderLeft: "2px solid #4B5563", // border-gray-600
+            borderLeft: "2px solid #4B5563", // vertical line
+            marginLeft: "1rem",
           }}
         >
           {experiences.map((exp, index) => (
@@ -67,7 +74,7 @@ const Experience = () => {
               key={index}
               style={{
                 marginBottom: "2.5rem",
-                marginLeft: "1.5rem",
+                paddingLeft: "2.5rem", // space from line
                 position: "relative",
               }}
               initial={{ opacity: 0, x: -50 }}
@@ -79,11 +86,12 @@ const Experience = () => {
               <div
                 style={{
                   position: "absolute",
-                  left: "-0.6rem",
+                  left: "-0.75rem", // place on line
+                  top: "0.4rem", // align with year text
                   width: "1rem",
                   height: "1rem",
-                  backgroundColor: "#3B82F6", // blue-500
-                  borderRadius: "9999px",
+                  backgroundColor: "#3B82F6", // blue
+                  borderRadius: "50%",
                   border: "2px solid white",
                 }}
               ></div>
@@ -94,14 +102,20 @@ const Experience = () => {
                   display: "block",
                   marginBottom: "0.25rem",
                   fontSize: "0.875rem",
-                  color: "#9CA3AF", // text-gray-400
+                  color: "#9CA3AF", // gray text
                 }}
               >
                 {exp.year}
               </time>
 
               {/* Title */}
-              <h3 style={{ fontSize: "1.25rem", fontWeight: "600" }}>
+              <h3
+                style={{
+                  fontSize: "1.25rem",
+                  fontWeight: 600,
+                  marginBottom: "0.25rem",
+                }}
+              >
                 {exp.title}
               </h3>
 
